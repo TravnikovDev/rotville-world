@@ -188,6 +188,38 @@ a { color: inherit; }
 .tagline { margin: 0; font: 400 clamp(1.45rem, 4.4vw, 1.9rem)/1.1 var(--f-osd); letter-spacing: .02em; color: var(--cream); text-shadow: 0 2px 0 rgba(6, 3, 18, .75); }
 .narrator { max-width: 34ch; margin: 16px 0 0; font: 400 1.5rem/1.22 var(--f-osd); letter-spacing: 0; color: var(--ink); opacity: .92; text-wrap: pretty; }
 
+/* ---------- on your phone: the app, told the way the town tells things, beside the set made small enough for a pocket ---------- */
+.exit-phone { --head: #e7a8dc; }
+.pocket { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 20px; align-items: center; }
+.pocket-title { margin: 0; font-size: clamp(1.8rem, 8.6vw, 2.4rem); }
+.pocket-say { max-width: 30ch; margin: 10px 0 0; font: 400 1.4rem/1.22 var(--f-osd); color: var(--ink); opacity: .92; text-wrap: pretty; }
+/* Google's own badge, as its page hands it out; the file has clear space round the plate, taken back here so the
+   plate lines up with the words */
+.pocket-get { display: inline-block; margin: 0 0 -18px -14px; border-radius: 14px; }
+.pocket-get img { width: auto; height: 88px; }
+.pocket-set {
+  position: relative;
+  width: clamp(88px, 27vw, 116px);
+  padding: 7px 7px 24px;
+  border-radius: 16px 16px 14px 14px;
+  background: linear-gradient(165deg, #2e2652, var(--bezel) 38%, var(--bezel-2));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .09), inset 0 -2px 0 rgba(0, 0, 0, .45),
+    0 20px 30px -16px rgba(0, 0, 0, .85), 0 0 44px -12px rgba(255, 95, 210, .35);
+  transform: rotate(4deg);
+}
+.pocket-screen { position: relative; display: block; overflow: hidden; aspect-ratio: 9 / 16; border-radius: 9px / 11px; background: #000; box-shadow: 0 0 0 2px #0b0917; }
+/* three channels, three seconds each, snow between them */
+.pocket-screen img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; animation: pocket-ch 9s steps(1) infinite; }
+.pocket-screen img:nth-child(2) { animation-delay: 3s; }
+.pocket-screen img:nth-child(3) { animation-delay: 6s; }
+.pocket-screen::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(to bottom, rgba(0, 0, 0, .2) 0 1px, transparent 1px 3px); }
+.pocket-static { position: absolute; inset: -40%; background: url(grain.png) 0 0 / 48px 48px; image-rendering: pixelated; opacity: 0; animation: grain .24s steps(3) infinite, pocket-snow 3s steps(1) infinite; }
+.pocket-set .tv-knob { right: 10px; bottom: 6px; width: 12px; height: 12px; }
+@keyframes pocket-ch { 0% { opacity: 1; } 33.4%, 100% { opacity: 0; } }
+@keyframes pocket-snow { 0% { opacity: .9; } 7%, 100% { opacity: 0; } }
+.foot-legal { margin-top: 6px; font-size: .95rem; opacity: .7; }
+
 /* the doors out: road signs, in two groups under a label each, the label in a light tint of its signs */
 .exits { display: grid; gap: 30px; }
 .exit-group { display: grid; gap: 14px; }
@@ -494,6 +526,8 @@ main .tv-screen > :is(#ready, #over)::after { content: ""; flex: 1 0 0; margin-t
   .tape-fx::after, .band, .osd-clock, .static.on, .wm > span { animation: none; }
   .wm > span { transition: none; }
   .sign, .sign:hover, .sign:active { transition: none; transform: none; }
+  .pocket-screen img, .pocket-static { animation: none; }
+  .pocket-screen img:first-child { opacity: 1; }
   .ch-in main .tv-screen .static, .ch-in main .tv-screen > canvas { animation: none; }
   .nb-link, .nb-tv img { transition: none; }
 }

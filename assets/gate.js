@@ -57,6 +57,10 @@
     }
   }
 
+  /* ---------- the app's key: a tap on it is counted, so the card's use can be read in Analytics ---------- */
+  const get = document.getElementById("app-get");
+  if (get) get.addEventListener("click", () => { if (window.gtag) window.gtag("event", "app_store_click"); });
+
   /* ---------- the tape: lydian-plucks, looped without a gap, fetched only when switched on ---------- */
   const tape = document.getElementById("tape");
   if (!tape) return;
